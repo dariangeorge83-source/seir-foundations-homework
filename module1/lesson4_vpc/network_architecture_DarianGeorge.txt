@@ -1,4 +1,3 @@
-
 NETWORK ARCHITECTURE - Darian George
 
 Designed for region: us-east-1
