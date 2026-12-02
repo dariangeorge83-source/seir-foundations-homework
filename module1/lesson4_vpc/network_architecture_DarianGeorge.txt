@@ -1,23 +1,25 @@
 NETWORK ARCHITECTURE - Darian George
 
-Designed for region: us-east-1
+Region: us-east-1
 Availability Zones: us-east-1a, us-east-1b, us-east-1c
 
-VPC
-  Name: seir-lab7-vpc
-  CIDR: 10.183.0.0/16
+Name: seir-lab7-vpc
+CIDR: 10.183.0.0/16
 
 Public Subnet
+
 us-east-1a: 10.183.1.0/24
 us-east-1b: 10.183.2.0/24
 us-east-1c: 10.183.3.0/24
 
 Private Subnet 1
+
 us-east-1a: 10.183.11.0/24
 us-east-1b: 10.183.12.0/24
 us-east-1c: 10.183.13.0/24
 
 Private Subnet 2
+
 us-east-1a: 10.183.21.0/24
 us-east-1b: 10.183.22.0/24
 us-east-1c: 10.183.23.0/24
