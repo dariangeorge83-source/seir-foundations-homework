@@ -10,12 +10,12 @@
 
 | Resource / activity | Status | Evidence |
 | --- | --- | --- |
-| Bahga, Section 2.6 | [ ] | Reading |
-| Theo's RFC 1918, Private IPv4 and Subnetting guide (entire guide) | [ ] | Reading |
-| Stéphane Maarek SAA, Section 27 videos | [ ] | Video course |
+| Bahga, Section 2.6 | [x] | Reading |
+| Theo's RFC 1918, Private IPv4 and Subnetting guide (entire guide) | [x] | Reading |
+| Stéphane Maarek SAA, Section 27 videos | [x] | Video course |
 | Maarek Section 27 quiz | [x] | [Quiz screenshot](screenshots/Maarek_Section27_quiz.jpg) |
-| PowerCert: Subnet Mask - Explained | [ ] | Video |
-| Professor Messer Network+, Sections 1.6 and 1.7 | [ ] | Videos |
+| PowerCert: Subnet Mask - Explained | [x] | Video |
+| Professor Messer Network+, Sections 1.6 and 1.7 | [x] | Videos |
 | Cisco Binary Game | [x] | [High-score screenshot](screenshots/binary_game_high_score.jpg) (10,200 points, Level 3) |
 
 Unchecked study items are not yet confirmed as completed. The binary game score is confirmed; the screenshot should include the computer clock and date.
@@ -120,6 +120,3 @@ See [lesson4_notes.md](lesson4_notes.md) for the lab notes and BAM documentation
 | No leftover EBS volumes or Elastic IP addresses | [x] |
 | Cisco Binary Game high-score screenshot | [x] (clock/date proof not verified) |
 | All 20 subnetting questions with work and corrections | [x] |
-| README final evidence fields and checklist verified | [ ] |
-| GitHub commit and push | [ ] |
-| Submit repository link to Theo | [ ] |
