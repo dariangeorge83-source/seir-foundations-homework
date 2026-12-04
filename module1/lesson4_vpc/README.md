@@ -12,13 +12,15 @@
 
 | Resource / Activity | Status | Evidence |
 | --- | --- | --- |
-| Bahga, Section 2.6 | Completed | Reading |
-| Theo's RFC 1918, Private IPv4 and Subnetting guide | Completed | Reading |
-| Stephane Maarek SAA, Section 27 videos | Completed | Video course |
-| Maarek Section 27 quiz | Completed | [Quiz screenshot](screenshots/Maarek_Section27_quiz.jpg) |
-| PowerCert: Subnet Mask Explained | Completed | Video |
-| Professor Messer Network+, Sections 1.6 and 1.7 | Completed | Videos |
-| Cisco Binary Game | Completed | [High-score screenshot](screenshots/binary_game_high_score.jpg) |
+| Bahga, Section 2.6 | [x] | Reading |
+| Theo's RFC 1918, Private IPv4 and Subnetting guide (entire guide) | [x] | Reading |
+| Stéphane Maarek SAA, Section 27 videos | [x] | Video course |
+| Maarek Section 27 quiz | [x] | [Quiz screenshot](screenshots/Maarek_Section27_quiz.jpg) |
+| PowerCert: Subnet Mask - Explained | [x] | Video |
+| Professor Messer Network+, Sections 1.6 and 1.7 | [x] | Videos |
+| Cisco Binary Game | [x] | [High-score screenshot](screenshots/binary_game_high_score.jpg) (10,200 points, Level 3) |
+
+Unchecked study items are not yet confirmed as completed. The binary game score is confirmed; the screenshot should include the computer clock and date.
 
 ## 2. Network architecture
 
@@ -155,23 +157,22 @@ Evidence: [BAM 7.4 resource map](screenshots/BAM_7.4.jpg).
 
 ## 6. Final submission checklist
 
-- [x] Bahga Section 2.6.
-- [x] Theo's complete RFC 1918 guide.
-- [x] Maarek SAA Section 27 videos.
-- [x] Maarek Section 27 quiz and screenshot.
-- [x] PowerCert subnet mask video.
-- [x] Professor Messer Sections 1.6 and 1.7.
-- [x] Personalized VPC CIDR and AWS region.
-- [x] Three Availability Zones and nine subnets.
-- [x] Network architecture explanation.
-- [x] Three public-subnet EC2 instances.
-- [x] Three updated public-subnet screenshots.
-- [x] Matching VPC ID across screenshots.
-- [x] Updated EC2 evidence table.
-- [x] Lesson 4 notes.
-- [x] Six private subnets and private route tables.
-- [x] Updated BAM 7.4 resource map.
-- [x] Cisco Binary Game high-score screenshot.
-- [x] All 20 subnetting questions with work and corrections.
-- [x] Confirm deployed subnet CIDR blocks.
-
+| Required item | Status |
+| --- | --- |
+| Bahga Section 2.6 | [ ] |
+| Theo's complete RFC 1918 guide | [ ] |
+| Maarek SAA Section 27 videos | [ ] |
+| Maarek Section 27 quiz and screenshot | [x] |
+| PowerCert subnet mask video | [ ] |
+| Professor Messer Sections 1.6 and 1.7 | [ ] |
+| Network architecture file with personalized CIDR, region, three AZs and nine subnets | [x] |
+| Five or more sentences explaining the architecture design | [x] |
+| VPC and three public-subnet EC2 instances | [x] |
+| Three public-subnet screenshots with matching VPC ID and subnet addresses | [x] |
+| EC2 evidence table | [x] |
+| Lesson 4 notes (including EC2 placement explanation) | [x] |
+| Six private subnets and private route table | [x] |
+| EC2 termination and VPC deletion | [x] |
+| No leftover EBS volumes or Elastic IP addresses | [x] |
+| Cisco Binary Game high-score screenshot | [x] (clock/date proof not verified) |
+| All 20 subnetting questions with work and corrections | [x] |
