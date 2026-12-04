@@ -24,6 +24,39 @@ us-east-1a: 10.183.21.0/24
 us-east-1b: 10.183.22.0/24
 us-east-1c: 10.183.23.0/24
 
+NETWORK RESOURCES
+
+Total Subnets: 9
+Public Subnets: 3
+Private Subnets: 6
+Route Tables: 9
+
+Internet Gateway: balerica-vpc-igw
+Regional NAT Gateway: balerica-vpc-regional-nat
+S3 VPC Endpoint: balerica-vpc-vpce-s3
+
 WHY I DESIGNED IT THIS WAY
 
-I selected a /16 CIDR block for my VPC because it provides 65,536 total IPv4 addresses and allows room for future expansion. Each subnet uses a /24 CIDR block, which provides 256 total addresses and 251 usable addresses after accounting for the five addresses reserved by AWS. I distributed nine subnets across three Availability Zones to support high availability. The third octet identifies both the network tier and the Availability Zone. Public subnets use 1-3, the first private tier uses 11-13, and the second private tier uses 21-23. The public subnets have a route to the Internet Gateway, while the private subnets use a route table containing only the local route.
+I selected a /16 CIDR block for my VPC because it provides
+65,536 total IPv4 addresses and allows room for future
+expansion. My planned /24 subnet blocks each provide 256
+total addresses and 251 assignable addresses after
+accounting for the five addresses reserved by AWS.
+
+I distributed nine subnets across three Availability Zones
+to support high availability. In my planned addressing
+scheme, the third octet identifies both the network tier
+and the Availability Zone. Public subnets use 1-3, the
+first private tier uses 11-13, and the second private tier
+uses 21-23.
+
+The revised architecture includes a shared public route
+table, separate private route tables, a regional NAT
+gateway, and an S3 VPC endpoint. These resources demonstrate
+different methods of providing connectivity to AWS resources.
+
+After receiving instructor feedback, I rebuilt my VPC and
+successfully repeated the EC2 lab across all three
+Availability Zones. All three instances displayed unique
+private IP addresses and the same VPC ID.
+
