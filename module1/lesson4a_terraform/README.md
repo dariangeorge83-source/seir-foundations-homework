@@ -10,17 +10,38 @@
 
 ## 1. Week 7 Catch-Up Requirements
 
+**Latest Update:** December 18, 2026
+
 | Requirement | Status | Evidence |
 |---|---|---|
-| Week 7 main homework | Complete | [Lesson 4 VPC](../lesson4_vpc/) |
-| BAM_7.1 | Complete | [Evidence](../lesson4_vpc/screenshots/BAM_7.1.jpg) |
-| BAM_7.2 | Evidence collected | [Part A](../lesson4_vpc/screenshots/BAM_7.2a.jpg), [Part B](../lesson4_vpc/screenshots/BAM_7.2b.jpg) |
-| BAM_7.3 | Pending verification | Pending |
-| BAM_7.4 | Evidence submitted | [Evidence](../lesson4_vpc/screenshots/BAM_7.4.jpg) |
-| BAM_7.5 | Pending verification | Pending |
-| BAM_7.6 | Pending verification | Pending |
-| BAM_7.7 | Evidence collected | [Evidence](../lesson4_vpc/screenshots/BAM_7.7.jpg) |
-| Jira teardown ticket due date | Pending verification | December 8, 2026 |
+| Week 7 main homework | Corrected and documented | [Lesson 4 VPC](../lesson4_vpc/) |
+| BAM 7.1 | Complete | [Validation](../lesson4_vpc/screenshots/BAM_7.1.jpg) |
+| BAM 7.2 | Complete | [Backlog](../lesson4_vpc/screenshots/BAM_7.2a.jpg), [Subnet task](../lesson4_vpc/screenshots/BAM_7.2b.jpg) |
+| BAM 7.3 | Complete | [Change request](../lesson4_vpc/screenshots/BAM_7.3a.jpg), [Approval](../lesson4_vpc/screenshots/BAM_7.3b.jpg) |
+| BAM 7.4 | Corrected and verified | [Resource map](../lesson4_vpc/screenshots/BAM_7.4.jpg) |
+| BAM 7.5 | Teardown documented; retained class VPC exception | [Jira ticket](../lesson4_vpc/screenshots/BAM_7.5.jpg) |
+| BAM 7.6 | Complete | [Python Jira automation](../lesson4_vpc/screenshots/BAM_7.6.jpg) |
+| BAM 7.7 | Complete | [Script readiness](../lesson4_vpc/screenshots/BAM_7.7.jpg) |
+
+The Week 7 personalized VPC architecture was corrected on
+December 17, 2026.
+
+The final implementation contained nine subnets across
+three Availability Zones, two route tables, and one
+Internet Gateway.
+
+Both personalized lab VPCs were deleted after verification.
+
+BAM 7.6 was completed on December 18, 2026, successfully
+generating one Jira epic and fourteen tasks.
+
+The remaining seir8-vpc class environment was intentionally
+retained for future class activities. This exception is
+documented in the teardown ticket.
+
+For complete reflections, see
+[Lesson 4 Notes](../lesson4_vpc/lesson4_notes.md).
+
 
 ## 2. Terraform Prerequisite Check
 
