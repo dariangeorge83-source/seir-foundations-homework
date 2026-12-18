@@ -2,61 +2,120 @@ NETWORK ARCHITECTURE - Darian George
 
 Region: us-east-1
 Availability Zones: us-east-1a, us-east-1b, us-east-1c
-
-Name: seir-lab7-vpc
+Name: balerica-vpc
 CIDR: 10.183.0.0/16
+Corrected Architecture Date: December 17, 2026
 
-Public Subnet
+PUBLIC SUBNETS
 
-us-east-1a: 10.183.1.0/24
-us-east-1b: 10.183.2.0/24
-us-east-1c: 10.183.3.0/24
+public-a: us-east-1a - 10.183.1.0/24
+public-b: us-east-1b - 10.183.2.0/24
+public-c: us-east-1c - 10.183.3.0/24
 
-Private Subnet 1
+PRIVATE SUBNET TIER 1
 
-us-east-1a: 10.183.11.0/24
-us-east-1b: 10.183.12.0/24
-us-east-1c: 10.183.13.0/24
+private1-a: us-east-1a - 10.183.11.0/24
+private1-b: us-east-1b - 10.183.12.0/24
+private1-c: us-east-1c - 10.183.13.0/24
 
-Private Subnet 2
+PRIVATE SUBNET TIER 2
 
-us-east-1a: 10.183.21.0/24
-us-east-1b: 10.183.22.0/24
-us-east-1c: 10.183.23.0/24
+private2-a: us-east-1a - 10.183.21.0/24
+private2-b: us-east-1b - 10.183.22.0/24
+private2-c: us-east-1c - 10.183.23.0/24
 
 NETWORK RESOURCES
 
+Total VPC IPv4 Addresses: 65,536
 Total Subnets: 9
 Public Subnets: 3
 Private Subnets: 6
-Route Tables: 9
+Subnet Mask: 255.255.255.0
+Total Addresses per Subnet: 256
+AWS-Reserved Addresses per Subnet: 5
+AWS-Usable Addresses per Subnet: 251
+Total AWS-Usable Subnet Addresses: 2,259
 
-Internet Gateway: balerica-vpc-igw
-Regional NAT Gateway: balerica-vpc-regional-nat
-S3 VPC Endpoint: balerica-vpc-vpce-s3
+Route Tables: 2
+Internet Gateways: 1
+NAT Gateways: 0
+Elastic IP Addresses: 0
+VPC Endpoints: 0
+
+ROUTING CONFIGURATION
+
+Public Route Table: balerica-rtb-public
+- 10.183.0.0/16 -> local
+- 0.0.0.0/0 -> Internet Gateway
+- Associated with all three public subnets.
+
+Private Route Table: balerica-rtb-private
+- 10.183.0.0/16 -> local
+- No default internet route.
+- Associated with all six private subnets.
 
 WHY I DESIGNED IT THIS WAY
 
 I selected a /16 CIDR block for my VPC because it provides
 65,536 total IPv4 addresses and allows room for future
-expansion. My planned /24 subnet blocks each provide 256
-total addresses and 251 assignable addresses after
-accounting for the five addresses reserved by AWS.
+expansion.
+
+Each /24 subnet provides 256 total addresses and 251
+assignable addresses after accounting for the five
+addresses reserved by AWS.
 
 I distributed nine subnets across three Availability Zones
-to support high availability. In my planned addressing
-scheme, the third octet identifies both the network tier
-and the Availability Zone. Public subnets use 1-3, the
-first private tier uses 11-13, and the second private tier
+to support future highly available deployments.
+
+In my addressing scheme, the third octet identifies both
+the network tier and Availability Zone. Public subnets
+use 1-3, Private Tier 1 uses 11-13, and Private Tier 2
 uses 21-23.
 
-The revised architecture includes a shared public route
-table, separate private route tables, a regional NAT
-gateway, and an S3 VPC endpoint. These resources demonstrate
-different methods of providing connectivity to AWS resources.
+The public subnets provide internet connectivity through
+the Internet Gateway, while the private subnets use
+local-only routing.
 
-After receiving instructor feedback, I rebuilt my VPC and
-successfully repeated the EC2 lab across all three
-Availability Zones. All three instances displayed unique
-private IP addresses and the same VPC ID.
+Private Tier 1 is intended for future application workloads,
+while Private Tier 2 is intended for future database
+workloads.
 
+I consolidated the routing configuration into one public
+route table and one shared private route table to meet
+the BAM 7.4 requirements.
+
+No NAT Gateway, Elastic IP, or VPC endpoint was required
+for this exercise.
+
+IMPLEMENTATION AND VALIDATION HISTORY
+
+December 3, 2026:
+Repeated the EC2 lab across three Availability Zones
+using personalized VPC vpc-0276818808fa13045.
+
+All three instances displayed unique private IP addresses
+and the same VPC ID.
+
+December 17, 2026:
+Corrected VPC vpc-03d7dede6cb8451b8 to match the
+assignment requirements.
+
+Verified all nine subnet CIDRs, consolidated the private
+route tables, and confirmed the public and private
+routing configurations.
+
+Both personalized lab VPCs were subsequently deleted.
+
+December 18, 2026:
+Successfully validated the personalized network plan
+using check_my_vpc.py and generated a Jira backlog
+using vpc_to_jira.py.
+
+Python validation: PLAN OK
+Automated Jira project: NETCDG
+Jira work items created: 1 Epic and 14 Tasks
+
+The BAM 7.6 script generates one route table task per
+named tier. This results in three planned route table
+tasks, whereas the actual BAM 7.4 implementation uses
+two route tables, with both private tiers sharing one.
