@@ -1,9 +1,9 @@
-
 # SEIR Foundations | Lesson 4A Notes
 
 **Student:** Darian George
-**Week:** 8
-**Date:** December 10, 2026
+**Weeks:** 8 and 9
+**Initial Date:** December 10, 2026
+**Latest Update:** December 22, 2026
 
 ## 1. What Terraform Did
 
@@ -239,10 +239,148 @@ lab infrastructure destruction plan.
 | Screenshot | Description |
 |---|---|
 | [Prerequisite Check](screenshots/tf_prereq_check.jpg) | Environment verification |
-| [VPC Console](screenshots/tf_vpc_console.jpg) | AWS VPC verification |
+| [VPC Console](screenshots/tf_vpc_console_original.jpg) | AWS VPC verification |
 | [Initial State](screenshots/tf_current_state.jpg) | Initial eight resources |
 | [NAT and Routes Plan](screenshots/tf_nat_routes_plan.jpg) | Ten additional resources planned |
 | [NAT and Routes Apply](screenshots/tf_nat_routes_apply.jpg) | Successful deployment |
 | [Terraform State](screenshots/tf_nat_routes_state.jpg) | Eighteen managed resources |
 | [Final Validation](screenshots/tf_nat_routes_validation.jpg) | No infrastructure changes |
 | [Teardown](screenshots/tf_destroy_complete.jpg) | Successful infrastructure destruction |
+---
+
+## 8. Week 9 — 21 Terraform Deployment Iterations
+
+**Dates:** December 20–22, 2026
+
+**Region:** eu-west-1 (Ireland)
+
+**Working Directory:** class5_21runs
+
+**Backend:** Local state
+
+### Deployment Results
+
+| Metric | Result |
+|---|---|
+| Day 1 — December 20 | 7 deployments |
+| Day 2 — December 21 | 7 deployments |
+| Day 3 — December 22 | 7 deployments |
+| Total deployments | 21 |
+| Starting CIDR | 10.183.0.0/16 |
+| Final CIDR | 10.203.0.0/16 |
+| Resources created | 378 |
+| Resources destroyed | 378 |
+| Resource map screenshots | 21 |
+| Saved Terraform plans | 21 |
+| Remaining managed resources | 0 |
+
+### Reflection
+
+Completing 21 Terraform deployments helped me become
+more comfortable with Infrastructure as Code and
+the IPAD workflow: initialize, plan, apply, and destroy.
+
+I practiced modifying VPC names and CIDR blocks using
+both the terminal and VS Code. Using the terminal
+became more efficient as I progressed through the
+repeated deployments.
+
+I learned how separate working directories and local
+state files can isolate infrastructure configurations.
+
+Reviewing each Terraform plan allowed me to confirm
+that the expected 18 resources would be created before
+applying the configuration.
+
+The repeated exercises reinforced my understanding of
+public and private subnets, route tables, Internet
+Gateways, NAT Gateways, and Elastic IP addresses.
+
+I observed that NAT Gateways generally took longer to
+provision and destroy than other networking resources.
+
+Destroying the infrastructure after each iteration
+reinforced the importance of cloud cost management
+and responsible resource usage.
+
+By the final iteration, I was considerably more
+comfortable with the Terraform workflow and the
+relationship between configuration, state, and
+deployed infrastructure.
+
+### Final Teardown Verification
+
+- Date: December 22, 2026
+- Time: 18:14:14 CST (UTC-6)
+- Final deployment resources destroyed: 18
+- Remaining managed resources: 0
+
+All 21 saved Terraform plans were validated, and
+all 21 resource map screenshot files were located.
+
+**Evidence:** [Week 9 Deployment Evidence](README.md#deployment-evidence)
+
+## 9. December 23 — Final Terraform Catch-Up
+
+### Two-Stage Deployment
+
+I reproduced the class Terraform deployment in two stages.
+First, I deployed the VPC using only the provider, VPC,
+and backend configuration files.
+
+I then restored the subnet, Internet Gateway, NAT Gateway,
+route table, and output configuration files.
+
+Terraform added 17 additional resources to the existing
+VPC, resulting in 18 managed resources.
+
+### Remote State
+
+I verified the original S3 bootstrap plan and its five
+managed resources. I also confirmed that the remote
+state object was accessible using the AWS CLI head-object
+command.
+
+This reinforced the distinction between the infrastructure
+being managed and the backend that stores its state.
+
+### Troubleshooting
+
+I encountered a saved-plan-is-stale error when I attempted
+to apply a plan after the infrastructure had already been
+deployed.
+
+I inspected the Terraform state and confirmed that all
+18 expected resources were present.
+
+This demonstrated why saved execution plans must match
+the current Terraform state.
+
+### Cost Management and Teardown
+
+I successfully destroyed all 18 managed networking
+resources and verified that the remaining state count
+was zero.
+
+The S3 remote backend remained accessible after teardown.
+
+### BAM 8.1
+
+I also created a personalized Terraform VPC using the
+CIDR block 10.183.0.0/16 in a separate working directory.
+
+I successfully created and destroyed one resource,
+leaving no managed resources in that working directory.
+
+### Key Takeaways
+
+- Review execution plans before deployment.
+- Keep Terraform working directories and state isolated.
+- Understand the difference between local and remote state.
+- Verify infrastructure after deployment.
+- Do not reuse outdated execution plans.
+- Destroy unnecessary billable infrastructure.
+- Preserve authentic evidence and identify catch-up work.
+- Protect credentials and sensitive state information.
+
+Evidence is documented in the [README](README.md).

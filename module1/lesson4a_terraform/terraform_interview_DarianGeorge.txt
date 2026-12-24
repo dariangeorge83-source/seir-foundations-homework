@@ -1,0 +1,118 @@
+TERRAFORM INTERVIEW QUIZ
+Student: Darian George
+Spotter: Ros
+Teammates I worked with this week: Ros Bailey, Steven Roscoe, and Jason Nealy
+Week 9 — SEIR Foundations
+
+AI assistance disclosure:
+Claude was used in preparing and reviewing answers as indicated under Sources. Original prompts recorded in the source document are preserved verbatim; missing Claude prompts or conversation links are identified rather than guessed.
+ChatGPT was used for the Q5–Q7 discussions and for the final technical and formatting review. The shared review reference (AI-R1) below applies to all questions; prompts are reproduced verbatim where available.
+AI-R1 — ChatGPT, original review prompt: "This is where I ended up. I worked with my spotters and Claude for the answers"
+AI-R1 — ChatGPT, exact revision request: "Understood. take the document and make the necessary adjustments. Include the AI prompts and help. I will make sure I understand all of the concepts so I am interview ready. However, I have no desire to redo this assignment again."
+Review assistance: technical corrections, sentence-count adjustments, added study hints, source links and formatting. The original collaborator attribution and questions have been retained.
+
+EASY (3 questions)
+
+Q1: What is infrastructure as code, and what problem does Terraform solve that clicking in the AWS console doesn't?
+Answer: Infrastructure as Code (IaC) is an approach to provisioning and managing infrastructure using machine-readable configuration files rather than manually interacting with cloud platform consoles. Terraform helps reduce human error associated with manual configuration ("ClickOps"). Key advantages include reusability through modules, automated dependency management, tracking via state, and the ability to review, version-control, and reliably replicate infrastructure.
+Worked with: Ros and Steven
+Sources: Steven and Aaron’s repo. https://github.com/aaron-dm-mcdonald/class8-notes/tree/main/terraform/terraform-basics; ChatGPT — final review (AI-R1 above).
+
+
+Q2: Walk me through IPAD: what do terraform init, plan, apply, and destroy each do? Which of them change real infrastructure?
+Answer: Terraform init initializes the working directory, installs required providers and modules, and sets up the backend. Terraform plan provides a preview of the proposed infrastructure changes before applying them. Terraform apply executes the approved changes, which can create, modify, or delete resources. Terraform destroy removes the managed resources tracked in the current state, not the configuration files. Apply and destroy are the two IPAD steps that actually change real infrastructure.
+Worked with: Ros and Steven
+Sources: Aaron’s repo https://github.com/aaron-dm-mcdonald/class8-notes/tree/main/terraform/terraform-basics; ChatGPT — final review (AI-R1 above).
+
+
+Q3: What is a provider? Where is it configured in the class 5 files, and what does version = "~> 3.0" mean?
+Answer: A provider is a plugin that enables Terraform to interact with cloud platforms, SaaS providers, and other APIs. It is configured in the 0-Auth.tf file. The constraint ~> 3.0 is a pessimistic constraint operator; it allows minor and patch updates within the 3.x series (e.g., 3.1, 3.2), but prevents upgrading to version 4.0 or higher.
+Worked with: Ros and Steven
+Sources: https://developer.hashicorp.com/terraform/registry/providers; ChatGPT — final review (AI-R1 above).
+
+
+MEDIUM (6 questions)
+
+Q4: What is Terraform state? What's in it, and why must it never go in a public Git repo?
+Hint: Resource mapping and sensitive information.
+Answer: Terraform state maps real-world infrastructure resources to the configuration, tracks resource metadata, and improves execution performance. State must never be stored in a public Git repository because it can contain sensitive data such as passwords, private keys, database connection strings, and resource identifiers in plain text. A secured remote backend with encryption and restricted access helps protect state while allowing authorized teammates to use it.
+Worked with: Ros and Steven
+Sources: HashiCorp documentation; Claude — original prompt or share link not recorded in the source notes (needs confirmation); ChatGPT — final review (AI-R1 above); official documentation listed below.
+Doc link: https://developer.hashicorp.com/terraform/language/state
+
+
+Q5: Why move state to a remote backend like S3? What do bucket versioning and use_lockfile each protect you from?
+Hint: Shared storage, recovery, and concurrent operations.
+Answer: A remote backend like S3 centralizes state storage so authorized team members can share state without manually exchanging local state files. Bucket versioning preserves older revisions so the team can recover from accidental overwrites, deletion, or corruption. The use_lockfile attribute enables S3-based state locking to prevent cooperating Terraform operations from modifying the same state concurrently, reducing race conditions and state corruption.
+Worked with: Ros and Steven
+Sources: https://medium.com/@ankithabg4/terraform-state-locking-with-use-lockfile-attribute-95fbdec62b00; ChatGPT — exact prompt: "Q5: Why move state to a remote backend like S3? What do bucket versioning and use_lockfile each protect you from?"; ChatGPT — final review (AI-R1 above); official documentation listed below.
+Doc link: https://developer.hashicorp.com/terraform/language/backend/s3
+
+
+Q6: You rename aws_vpc.app1 to aws_vpc.run01 and run terraform plan. What does the plan show, and why? How could you rename it without destroying anything?
+Hint: Resource addresses, moved blocks, and state.
+Answer: Terraform tracks managed resources by their resource addresses. Renaming aws_vpc.app1 to aws_vpc.run01 in the configuration without updating state causes Terraform to treat the old address as removed and the new address as a new resource. Consequently, the plan typically shows a VPC destruction and creation, potentially replacing dependent resources as well. To rename the resource without destroying real infrastructure, update its configuration and references, then use a moved block or terraform state mv to map the old address to the new one. Review a fresh plan to confirm that the rename does not replace the VPC or other resources.
+
+Example (choose either approach):
+
+    moved {
+      from = aws_vpc.app1
+      to   = aws_vpc.run01
+    }
+
+Or, after confirming the correct workspace and backing up state:
+
+    terraform state mv aws_vpc.app1 aws_vpc.run01
+Worked with: Ros and Steven
+Sources: HashiCorp documentation; Claude — original prompt or share link not recorded in the source notes (needs confirmation); ChatGPT — exact prompt: "Q6: You rename aws_vpc.app1 to aws_vpc.run01 and run terraform plan. What does the plan show, and why? How could you rename it without destroying anything?"; ChatGPT — final review (AI-R1 above); official documentation listed below.
+Doc link: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+
+
+Q7: How does Terraform know to create the VPC before the subnets? Why does 4-NAT.tf still need depends_on?
+Hint: Implicit and explicit dependencies.
+Answer: Terraform is declarative and uses a dependency graph to determine the correct order in which resources should be created. Since the subnets reference the VPC ID in their configuration, Terraform automatically knows that the VPC must be created first. This is called an implicit dependency. The public NAT Gateway relies on the Internet Gateway for internet connectivity but does not directly reference it in its other configuration arguments. Therefore, depends_on explicitly tells Terraform to create and attach the Internet Gateway before creating the NAT Gateway.
+Worked with: Ros and Steven
+Sources: HashiCorp Terraform documentation. SEIR Foundations Terraform class lab — 2-Subnets.tf and 4-NAT.tf. ChatGPT — Prompt: "Q7: How does Terraform know to create the VPC before the subnets? Why does 4-NAT.tf still need depends_on?"; ChatGPT — final review (AI-R1 above); official documentation listed below.
+Doc link: https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on
+
+
+Q8: What's the difference between terraform plan + terraform apply, and terraform plan -out=FILE + terraform apply FILE? Why does change control (BAM_9.4) depend on the second way?
+Hint: Saved plans, change approval, and stale plans.
+Answer: Running terraform plan followed by terraform apply creates a new plan at apply time, so the proposed changes can differ if the code or infrastructure has changed. Using terraform plan -out=FILE saves an execution plan, and terraform apply FILE attempts to execute the operations reviewed in that plan. Change control (such as BAM_9.4) depends on saving and reviewing the exact plan for auditability and predictability rather than generating an unreviewed replacement. If state changes before that saved plan is applied, Terraform can reject it as stale; I encountered this error during my December 23 class lab. In that situation, I would generate and review a fresh plan before applying it.
+Worked with: Ros, Steven, Jason
+Sources: HashiCorp’s documentation; ChatGPT — final review (AI-R1 above); official documentation listed below.
+Doc link: https://developer.hashicorp.com/terraform/cli/commands/plan ; https://developer.hashicorp.com/terraform/cli/commands/apply
+
+
+Q9: A teammate changes a route table in the console. What will your next terraform plan show? What is that called, and how should the team handle it?
+Hint: Desired configuration versus actual infrastructure.
+Answer: This is called drift. A normal plan refreshes against real infrastructure and usually proposes changing it back to match the code. The team has to decide whether to revert it or add it to the code. The terraform plan -refresh-only command helps you inspect it.
+Worked with: Ros, Steven, and Jason
+Sources: HashiCorp documentation; Claude — original prompt or share link not recorded in the source notes (needs confirmation); ChatGPT — final review (AI-R1 above); official documentation listed below.
+Doc link: https://developer.hashicorp.com/terraform/tutorials/state/resource-drift
+
+
+HARD (3 questions)
+
+Q10: Design: you need the same network for dev, staging, and prod without copy-pasting files three times. How would you structure it? Compare at least two approaches and their trade-offs.
+Hint: Modules, environment-specific inputs, and separate state.
+Answer: I would define reusable network infrastructure as a Terraform module with variables for the CIDR blocks and environment names. One approach is to use separate dev, staging, and prod directories that each call the module with their own inputs and separate state and backend configuration. This allows stronger isolation and smaller blast radius when combined with separate access controls, while requiring some repeated root configuration. Another approach is to use one configuration with Terraform CLI workspaces for separate state instances and environment-specific inputs. Workspaces reduce duplication but share backend configuration and are not a strong access-control boundary, so separate directories and backends are preferable when production needs stricter isolation.
+Worked with: Jason
+Sources: Anton Putra: How To Structure Terraform Project (3 Levels), Claude (claude.ai) — original prompt or share link not recorded in the source notes (needs confirmation); ChatGPT — final review (AI-R1 above); official documentation listed below.
+Doc link: https://developer.hashicorp.com/terraform/language/block/module ; https://developer.hashicorp.com/terraform/cli/workspaces
+
+
+Q11: Resilience vs. cost: the class network has one NAT gateway, in eu-west-1a. What happens to the private subnets in 1b and 1c if 1a fails? How would you change the Terraform to fix it, what would the plan show, and what would it cost?
+Hint: Availability Zones, routing, and the cost of redundancy.
+Answer: If Availability Zone eu-west-1a fails, instances in private subnets in 1b and 1c can lose outbound internet connectivity because their route tables point to the single NAT Gateway in 1a, while unaffected intra-VPC traffic can continue. To make the architecture resilient, I would retain the existing NAT Gateway and Elastic IP in 1a, add a NAT Gateway and Elastic IP in each of the other two Availability Zones, and route each private subnet through its own local NAT Gateway. Using for_each or count over the AZs and preserving existing resource addresses where appropriate, the plan should show two additional NAT Gateways and Elastic IPs, plus the necessary private route table and association changes. I would review the plan for unexpected replacements before applying it. Three NAT Gateways would roughly triple the fixed NAT Gateway hourly cost compared with one, with additional public IPv4 address charges and usage-based processing charges; local routing can also reduce cross-AZ data transfer costs.
+Worked with: Jason
+Sources: Anton Putra: Terraform AWS VPC Tutorial, Udemy: Terraform on AWS with SRE & IaC DevOps, https://aws.amazon.com/vpc/pricing/, Claude (claude.ai) prompt: "Help me prepare for Terraform interview question 11"; Claude (claude.ai) reviewed and revised this answer during spotter review; NAT rate estimate: https://costgoat.com/pricing/aws-nat-gateway; ChatGPT — final review (AI-R1 above); official documentation listed below.
+Doc link: https://developer.hashicorp.com/terraform/language/meta-arguments/count and https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/nat_gateway
+
+
+Q12: Incident: terraform apply fails halfway. The NAT gateway was created, but the route tables weren't. What state is your infrastructure in? What do you do next, and what must you never do?
+Hint: Partial deployment, state verification, and recovery.
+Answer: The infrastructure is in a partially applied state because Terraform does not automatically roll back a failed apply. Resources whose creation and state recording succeeded remain managed, and I would inspect the actual infrastructure and state to verify what exists, especially if state persistence failed. Next, I would inspect the errors, correct the underlying issue, generate and review a fresh plan, and apply the remaining changes. In a disposable non-production environment, I could instead review a destroy plan and remove the managed resources if appropriate. I would never casually edit or delete state, create resources manually without reconciling Terraform state, reuse an outdated plan, or force-unlock while another operation is running.
+Worked with: Jason
+Sources: Theo's Week 9 homework, Section 2.4; Claude (claude.ai) prompt: "Help me prepare for Terraform interview question 12"; Claude (claude.ai) reviewed and revised this answer during spotter review; ChatGPT — final review (AI-R1 above); official documentation listed below.
+Doc link: https://developer.hashicorp.com/terraform/language/state
