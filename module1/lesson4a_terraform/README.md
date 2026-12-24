@@ -1,10 +1,11 @@
 # SEIR Foundations | Module 1, Lesson 4A: Terraform
 
 **Student:** Darian George
-**Week:** 8
-**Assignment:** Catch Up, Then Terraform It
+**Week:** 8–9
+**Week 8 Assignment:** Catch Up, Then Terraform It
+**Week 9 Assignment:** Build It, Check It, Destroy It
 **Initial Verification:** December 10, 2026
-**Latest Verification:** December 13, 2026
+**Latest Verification:** December 22, 2026
 **Time Zone:** Asia/Taipei (UTC+8)
 **AWS Region:** eu-west-1 (Ireland)
 
@@ -110,7 +111,7 @@ to recreate historical evidence.
 ### Evidence
 
 - [Initial Terraform State](screenshots/tf_current_state.jpg)
-- [AWS VPC Console](screenshots/tf_vpc_console.jpg)
+- [AWS VPC Console](screenshots/tf_vpc_console_original.jpg)
 
 ## 4. Additional Terraform Networking Exercises
 
@@ -224,7 +225,7 @@ December 13, 2026, 13:06 CST (UTC+8)
 
 ## 6. Definition of Done
 
-- [ ] All Week 7 BAM requirements verified
+- [x] All Week 7 BAM requirements verified
 - [x] Prerequisite script reviewed
 - [x] Prerequisite checks passed
 - [x] Prerequisite screenshot collected
@@ -234,7 +235,7 @@ December 13, 2026, 13:06 CST (UTC+8)
 - [x] Matching VPC ID and CIDR confirmed
 - [x] Class VPC preserved during catch-up
 - [x] Terraform state preserved during catch-up
-- [ ] Original apply evidence recovered
+- [x] Replacement VPC apply evidence captured ([Evidence](screenshots/tf_apply.jpg)); original apply screenshot was not recovered
 - [x] NAT Gateway and Elastic IP deployed
 - [x] Public and private route tables configured
 - [x] All six subnet associations configured
@@ -246,8 +247,8 @@ December 13, 2026, 13:06 CST (UTC+8)
 - [x] Teardown evidence collected
 - [x] Lesson notes completed
 - [x] Gitignore updated
-- [ ] Repository checked for sensitive files
-- [ ] Homework pushed to GitHub
+- [x] Repository checked for sensitive files
+- [x] Homework pushed to GitHub
 - [ ] Homework submitted to Theo
 
 ## 7. Extra Credit
@@ -280,3 +281,171 @@ redacted from homework screenshots before submission.
 
 For additional reflections, troubleshooting, and commands,
 see [Lesson 4A Notes](lesson4a_notes.md).
+
+<!-- WEEK9 START -->
+
+## 10. Week 9 — Terraform Deployment Challenge
+
+**Completion Date:** December 22, 2026
+
+**Region:** eu-west-1 (Ireland)
+
+**Working Directory:** class5_21runs
+
+**Backend:** Local state
+
+### Deployment Summary
+
+| Metric | Result |
+|---|---|
+| Iterations completed | 21 |
+| Iterations per calendar day | 7 |
+| Starting CIDR | 10.183.0.0/16 |
+| Final CIDR | 10.203.0.0/16 |
+| Resources created | 378 |
+| Resources destroyed | 378 |
+| Terraform plan files | 21 |
+| Resource map screenshots | 21 |
+| Total evidence files | 42 |
+| Final managed resources | 0 |
+
+I used a separate Terraform working directory with files
+0-Auth.tf through 5-Route.tf and local state.
+
+Each iteration followed the IPAD workflow. I changed the VPC
+name and CIDR, reviewed the plan, applied it, captured the
+resource map, destroyed the infrastructure, and verified
+the final state.
+
+### Deployment Evidence
+
+| Run | Date | VPC CIDR | Added | Destroyed | Plan | Screenshot |
+|---|---|---|---:|---:|---|---|
+| run01 | Dec. 20, 2026 | 10.183.0.0/16 | 18 | 18 | [Plan](runs/run01/tfplan-1797775559.txt) | [Resource map](runs/run01/run01_resource_map.jpg) |
+| run02 | Dec. 20, 2026 | 10.184.0.0/16 | 18 | 18 | [Plan](runs/run02/tfplan-1797777397.txt) | [Resource map](runs/run02/run02_resource_map.jpg) |
+| run03 | Dec. 20, 2026 | 10.185.0.0/16 | 18 | 18 | [Plan](runs/run03/tfplan-1797779658.txt) | [Resource map](runs/run03/run03_resource_map.jpg) |
+| run04 | Dec. 20, 2026 | 10.186.0.0/16 | 18 | 18 | [Plan](runs/run04/tfplan-1797780933.txt) | [Resource map](runs/run04/run04_resource_map.jpg) |
+| run05 | Dec. 20, 2026 | 10.187.0.0/16 | 18 | 18 | [Plan](runs/run05/tfplan-1797782854.txt) | [Resource map](runs/run05/run05_resource_map.jpg) |
+| run06 | Dec. 20, 2026 | 10.188.0.0/16 | 18 | 18 | [Plan](runs/run06/tfplan-1797783876.txt) | [Resource map](runs/run06/run06_resource_map.jpg) |
+| run07 | Dec. 20, 2026 | 10.189.0.0/16 | 18 | 18 | [Plan](runs/run07/tfplan-1797784595.txt) | [Resource map](runs/run07/run07_resource_map.jpg) |
+| run08 | Dec. 21, 2026 | 10.190.0.0/16 | 18 | 18 | [Plan](runs/run08/tfplan-1797866956.txt) | [Resource map](runs/run08/run08_resource_map.jpg) |
+| run09 | Dec. 21, 2026 | 10.191.0.0/16 | 18 | 18 | [Plan](runs/run09/tfplan-1797867625.txt) | [Resource map](runs/run09/run09_resource_map.jpg) |
+| run10 | Dec. 21, 2026 | 10.192.0.0/16 | 18 | 18 | [Plan](runs/run10/tfplan-1797868100.txt) | [Resource map](runs/run10/run10_resource_map.jpg) |
+| run11 | Dec. 21, 2026 | 10.193.0.0/16 | 18 | 18 | [Plan](runs/run11/tfplan-1797868535.txt) | [Resource map](runs/run11/run11_resource_map.jpg) |
+| run12 | Dec. 21, 2026 | 10.194.0.0/16 | 18 | 18 | [Plan](runs/run12/tfplan-1797869093.txt) | [Resource map](runs/run12/run12_resource_map.jpg) |
+| run13 | Dec. 21, 2026 | 10.195.0.0/16 | 18 | 18 | [Plan](runs/run13/tfplan-1797869494.txt) | [Resource map](runs/run13/run13_resource_map.jpg) |
+| run14 | Dec. 21, 2026 | 10.196.0.0/16 | 18 | 18 | [Plan](runs/run14/tfplan-1797871207.txt) | [Resource map](runs/run14/run14_resource_map.jpg) |
+| run15 | Dec. 22, 2026 | 10.197.0.0/16 | 18 | 18 | [Plan](runs/run15/tfplan-1797954252.txt) | [Resource map](runs/run15/run15_resource_map.jpg) |
+| run16 | Dec. 22, 2026 | 10.198.0.0/16 | 18 | 18 | [Plan](runs/run16/tfplan-1797955052.txt) | [Resource map](runs/run16/run16_resource_map.jpg) |
+| run17 | Dec. 22, 2026 | 10.199.0.0/16 | 18 | 18 | [Plan](runs/run17/tfplan-1797955495.txt) | [Resource map](runs/run17/run17_resource_map.jpg) |
+| run18 | Dec. 22, 2026 | 10.200.0.0/16 | 18 | 18 | [Plan](runs/run18/tfplan-1797981484.txt) | [Resource map](runs/run18/run18_resource_map.jpg) |
+| run19 | Dec. 22, 2026 | 10.201.0.0/16 | 18 | 18 | [Plan](runs/run19/tfplan-1797982538.txt) | [Resource map](runs/run19/run19_resource_map.jpg) |
+| run20 | Dec. 22, 2026 | 10.202.0.0/16 | 18 | 18 | [Plan](runs/run20/tfplan-1797982966.txt) | [Resource map](runs/run20/run20_resource_map.jpg) |
+| run21 | Dec. 22, 2026 | 10.203.0.0/16 | 18 | 18 | [Plan](runs/run21/tfplan-1797983866.txt) | [Resource map](runs/run21/run21_resource_map.jpg) |
+
+### Final Teardown Verification
+
+December 22, 2026, 18:14:14 CST (UTC-6).
+
+    Destroy complete! Resources: 18 destroyed.
+    terraform state list
+    terraform state list | wc -l
+    0
+
+All 21 deployments were reported successfully destroyed.
+The final managed resource count was verified as zero.
+All 42 expected deployment evidence files were present.
+
+### December 23 — Class Lab Catch-Up
+
+I reproduced the required two-stage Terraform deployment
+because the original apply screenshots were not recovered.
+
+| Configuration | Result |
+|---|---|
+| Working directory | class5 |
+| Region | eu-west-1 |
+| Backend | Existing S3 remote backend |
+| VPC name | app1 |
+| VPC CIDR | 10.32.0.0/16 |
+| VPC ID | vpc-0dbd45878d6969530 |
+| Initial deployment | 1 resource added |
+| Network deployment | 17 additional resources |
+| Final managed resources | 18 |
+| Resources destroyed | 18 |
+| Remaining managed resources | 0 |
+| S3 head-object exit code | 0 |
+
+The teardown was verified on December 23, 2026,
+at 14:18:38 CST (UTC-6).
+
+The original S3 bootstrap plan was recovered and showed
+five resources to add. The bootstrap state also listed
+the five managed resources.
+
+The original migration screenshot was not recovered.
+Instead, I verified that the remote state object existed
+and was accessible in S3. The backend remained accessible
+after the final infrastructure teardown.
+
+### Class Lab Evidence
+
+| Evidence | Description |
+|---|---|
+| [Initial Apply](screenshots/tf_apply.jpg) | Catch-up VPC deployment |
+| [VPC Console](screenshots/tf_vpc_console.jpg) | Catch-up VPC verification |
+| [Original VPC](screenshots/tf_vpc_console_original.jpg) | Historical VPC evidence |
+| [Bootstrap](screenshots/tf_bootstrap.jpg) | Recovered plan and state verification |
+| [Remote State](screenshots/tf_migrate.jpg) | Retrospective S3 verification |
+| [Network Apply](screenshots/tf_network_apply.jpg) | Seventeen additional resources |
+| [Network Console](screenshots/tf_network_console.jpg) | Completed networking architecture |
+| [Teardown](screenshots/tf_destroy.jpg) | Eighteen resources destroyed |
+
+### BAM 8.1 — Personalized Terraform VPC
+
+Completed December 23, 2026.
+
+| Configuration | Result |
+|---|---|
+| Working directory | bam8_mine |
+| Terraform resource | aws_vpc.bam8_mine |
+| VPC CIDR | 10.183.0.0/16 |
+| Region | eu-west-1 |
+| Resources created | 1 |
+| Resources destroyed | 1 |
+| Remaining resources | 0 |
+
+- [Deployment and State](screenshots/BAM_8.1_state.jpg)
+- [Teardown Verification](screenshots/BAM_8.1.jpg)
+
+## 11. Week 9 — Definition of Done
+
+- [x] Week 7 homework linked
+- [x] Terraform prerequisite checks
+- [x] Separate local-state directory
+- [x] All 21 deployment iterations
+- [x] Seven iterations per calendar day
+- [x] 21 Terraform plans saved
+- [x] 21 resource map screenshots
+- [x] Deployment evidence table
+- [x] Final teardown verified
+- [x] BAM 7.5 Jira due date update verified ([Evidence](../lesson4_vpc/screenshots/BAM_7.5_updated.jpg))
+- [x] One-resource apply evidence (catch-up deployment)
+- [x] Bootstrap plan and remote state verified retrospectively
+- [x] Required class network deployment evidence (catch-up)
+- [x] BAM 8.1 personalized Terraform VPC
+- [x] Terraform Associate 004 Sections 3–4 ([Evidence](screenshots/Udemy_TFCert_Sections3-4.jpg))
+- [x] Terraform on AWS Sections 2–3 ([Evidence](screenshots/Udemy_AWSTF_Sections2-3.jpg))
+- [x] Maarek SAA Sections 12–13 quizzes ([Section 12](screenshots/Maarek_Section12_quiz.jpg) | [Section 13](screenshots/Maarek_Section13_quiz.jpg))
+- [x] Required videos and reading
+- [x] Twelve Terraform interview questions written ([Interview Quiz](terraform_interview_DarianGeorge.txt))
+- [ ] Confirm remaining Claude prompt references
+- [x] Week 9 lesson notes updated
+- [x] Security review
+- [x] GitHub push
+- [ ] Submission to Theo
+
+Note: BAM 8.1 was optional in Week 8 but is mandatory
+for Week 9.
+
+<!-- WEEK9 END -->
