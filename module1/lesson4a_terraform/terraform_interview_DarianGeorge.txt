@@ -8,7 +8,6 @@ AI assistance disclosure:
 Claude was used in preparing and reviewing answers as indicated under Sources. Original prompts recorded in the source document are preserved verbatim; missing Claude prompts or conversation links are identified rather than guessed.
 ChatGPT was used for the Q5–Q7 discussions and for the final technical and formatting review. The shared review reference (AI-R1) below applies to all questions; prompts are reproduced verbatim where available.
 AI-R1 — ChatGPT, original review prompt: "This is where I ended up. I worked with my spotters and Claude for the answers"
-AI-R1 — ChatGPT, exact revision request: "Understood. take the document and make the necessary adjustments. Include the AI prompts and help. I will make sure I understand all of the concepts so I am interview ready. However, I have no desire to redo this assignment again."
 Review assistance: technical corrections, sentence-count adjustments, added study hints, source links and formatting. The original collaborator attribution and questions have been retained.
 
 EASY (3 questions)
