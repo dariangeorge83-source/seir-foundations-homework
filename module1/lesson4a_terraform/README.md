@@ -249,7 +249,7 @@ December 13, 2026, 13:06 CST (UTC+8)
 - [x] Gitignore updated
 - [x] Repository checked for sensitive files
 - [x] Homework pushed to GitHub
-- [ ] Homework submitted to Theo
+- [x] Homework submitted to Theo
 
 ## 7. Extra Credit
 
@@ -443,7 +443,7 @@ Completed December 23, 2026.
 - [x] Week 9 lesson notes updated
 - [x] Security review
 - [x] GitHub push
-- [ ] Submission to Theo
+- [x] Submission to Theo
 
 Note: BAM 8.1 was optional in Week 8 but is mandatory
 for Week 9.
